@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENVY clothing store</title>
+<meta name="claude:search" content="ENVY is a simple sample clothing store made with basic HTML and CSS. Visitors filter products by category and tick items to add them to a bag with a total. Student project style online shop.">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: white;
+  color: black;
+  text-align: center;
+  counter-reset: count total;
+}
+header { background-color: darkgreen; color: white; padding: 10px; }
+nav a { color: white; margin: 10px; }
+.banner { background-color: lightgreen; padding: 30px 10px; }
+
+/* products */
+.products { display: flex; flex-wrap: wrap; justify-content: center; }
+.product { border: 1px solid gray; width: 200px; margin: 10px; padding: 10px; }
+.picture { font-size: 80px; background-color: #eeeeee; }
+
+/* category filter */
+#outer:checked ~ .products .product:not(.outer) { display: none; }
+#tops:checked ~ .products .product:not(.tops) { display: none; }
+#bottoms:checked ~ .products .product:not(.bottoms) { display: none; }
+#acc:checked ~ .products .product:not(.acc) { display: none; }
+
+/* bag: count and total using css counters */
+.item { display: none; }
+.item label { color: red; cursor: pointer; }
+#count::after { content: counter(count); }
+#total::after { content: counter(total); }
+#p1:checked { counter-increment: count 1 total 3499; }
+body:has(#p1:checked) .p1item { display: block; }
+#p2:checked { counter-increment: count 1 total 5299; }
+body:has(#p2:checked) .p2item { display: block; }
+#p3:checked { counter-increment: count 1 total 1299; }
+body:has(#p3:checked) .p3item { display: block; }
+#p4:checked { counter-increment: count 1 total 2799; }
+body:has(#p4:checked) .p4item { display: block; }
+#p5:checked { counter-increment: count 1 total 2999; }
+body:has(#p5:checked) .p5item { display: block; }
+#p6:checked { counter-increment: count 1 total 3299; }
+body:has(#p6:checked) .p6item { display: block; }
+#p7:checked { counter-increment: count 1 total 1499; }
+body:has(#p7:checked) .p7item { display: block; }
+#p8:checked { counter-increment: count 1 total 899; }
+body:has(#p8:checked) .p8item { display: block; }
+
+footer { background-color: darkgreen; color: white; padding: 15px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ENVY</h1>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#bag">Bag</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="banner">
+  <h2>Welcome to ENVY</h2>
+  <p>Wear what they want.</p>
+</div>
+
+<div id="shop">
+  <h2>Our Products</h2>
+  <p>This is a demo store with sample products.</p>
+
+  <input type="radio" name="cat" id="all" checked> <label for="all">All</label>
+  <input type="radio" name="cat" id="outer"> <label for="outer">Outerwear</label>
+  <input type="radio" name="cat" id="tops"> <label for="tops">Tops</label>
+  <input type="radio" name="cat" id="bottoms"> <label for="bottoms">Bottoms</label>
+  <input type="radio" name="cat" id="acc"> <label for="acc">Accessories</label>
+
+  <div class="products">
+    <div class="product outer">
+      <div class="picture">&#128084;</div>
+      <h3>Verdant Overshirt</h3>
+      <p>Rs. 3499</p>
+      <input type="checkbox" id="p1">
+      <label for="p1">Add to bag</label>
+    </div>
+
+    <div class="product outer">
+      <div class="picture">&#129509;</div>
+      <h3>Nightfall Bomber</h3>
+      <p>Rs. 5299</p>
+      <input type="checkbox" id="p2">
+      <label for="p2">Add to bag</label>
+    </div>
+
+    <div class="product tops">
+      <div class="picture">&#128085;</div>
+      <h3>Core Heavy Tee</h3>
+      <p>Rs. 1299</p>
+      <input type="checkbox" id="p3">
+      <label for="p3">Add to bag</label>
+    </div>
+
+    <div class="product tops">
+      <div class="picture">&#128090;</div>
+      <h3>Jealous Knit</h3>
+      <p>Rs. 2799</p>
+      <input type="checkbox" id="p4">
+      <label for="p4">Add to bag</label>
+    </div>
+
+    <div class="product bottoms">
+      <div class="picture">&#128086;</div>
+      <h3>Wide Leg Trouser</h3>
+      <p>Rs. 2999</p>
+      <input type="checkbox" id="p5">
+      <label for="p5">Add to bag</label>
+    </div>
+
+    <div class="product bottoms">
+      <div class="picture">&#128086;</div>
+      <h3>Raw Indigo Denim</h3>
+      <p>Rs. 3299</p>
+      <input type="checkbox" id="p6">
+      <label for="p6">Add to bag</label>
+    </div>
+
+    <div class="product acc">
+      <div class="picture">&#128092;</div>
+      <h3>Everyday Tote</h3>
+      <p>Rs. 1499</p>
+      <input type="checkbox" id="p7">
+      <label for="p7">Add to bag</label>
+    </div>
+
+    <div class="product acc">
+      <div class="picture">&#129506;</div>
+      <h3>Signal Cap</h3>
+      <p>Rs. 899</p>
+      <input type="checkbox" id="p8">
+      <label for="p8">Add to bag</label>
+    </div>
+  </div>
+</div>
+
+<div id="bag">
+  <h2>Your Bag</h2>
+    <p class="item p1item">Verdant Overshirt - Rs. 3499 <label for="p1">(remove)</label></p>
+    <p class="item p2item">Nightfall Bomber - Rs. 5299 <label for="p2">(remove)</label></p>
+    <p class="item p3item">Core Heavy Tee - Rs. 1299 <label for="p3">(remove)</label></p>
+    <p class="item p4item">Jealous Knit - Rs. 2799 <label for="p4">(remove)</label></p>
+    <p class="item p5item">Wide Leg Trouser - Rs. 2999 <label for="p5">(remove)</label></p>
+    <p class="item p6item">Raw Indigo Denim - Rs. 3299 <label for="p6">(remove)</label></p>
+    <p class="item p7item">Everyday Tote - Rs. 1499 <label for="p7">(remove)</label></p>
+    <p class="item p8item">Signal Cap - Rs. 899 <label for="p8">(remove)</label></p>
+  <p>Items: <span id="count"></span></p>
+  <h3>Total: Rs. <span id="total"></span></h3>
+  <p>Checkout is not available in this demo.</p>
+</div>
+
+<div id="about">
+  <h2>About Us</h2>
+  <p>ENVY is a clothing store. We sell good quality clothes in small batches.</p>
+</div>
+
+<footer>
+  <p>&copy; 2026 ENVY</p>
+  <p>Ayush Vishwakarma<br>2026B01010239</p>
+</footer>
+
+</body>
+</html>
